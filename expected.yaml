@@ -46,7 +46,7 @@ detections:
     expect:
       dns_resolves: true
       http_status: 200
-    severity: low
+    severity: medium
     claim: observed
 
   - id: outdated-express-version
@@ -65,7 +65,7 @@ detections:
       record_type: CNAME
       target: legacy-placeholder.example.invalid
       claimable: false
-    severity: medium
+    severity: low
     claim: observed
 
   - id: missing-permissions-policy
