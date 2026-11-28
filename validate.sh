@@ -197,7 +197,7 @@ secret_patterns=(
 
 found_secrets=false
 for pattern in "${secret_patterns[@]}"; do
-    if grep -r -E "$pattern" "$REPO_ROOT" --exclude-dir=.git --exclude="validate.sh" 2>/dev/null; then
+    if grep -r -E --exclude-dir=.git --exclude="validate.sh" -e "$pattern" -- "$REPO_ROOT" 2>/dev/null; then
         fail "Found potential secret pattern: $pattern"
         found_secrets=true
     fi

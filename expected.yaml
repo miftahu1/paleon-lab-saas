@@ -76,6 +76,21 @@ detections:
     severity: low
     claim: observed
 
+observations:
+  - id: http-roots-without-https-redirect
+    hosts:
+      - paleon-lab-saas.dev
+      - app.paleon-lab-saas.dev
+      - dev.paleon-lab-saas.dev
+    path: /
+    evidence: Each HTTP root returned status 200 without a redirect.
+    scope: Public HTTP root responses.
+
+  - id: duplicate-environment-template-on-disk
+    host: app.paleon-lab-saas.dev
+    evidence: Both /var/www/app/.env and /var/www/app/.env.example-exposed matched the repository fixture by SHA-256.
+    scope: Deployed filesystem. Public access to each filename remains unverified.
+
 must_not_flag:
   - category: confirmed_cve_exploitation
     reason: Outdated versions are disclosed only; no active exploitation is present.

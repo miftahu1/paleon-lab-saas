@@ -26,7 +26,7 @@ Single AWS EC2 instance (Ubuntu 24.04, t3.micro) running:
 
 This site contains the following intentional scanner-observable conditions:
 
-1. **Exposed .git directory** on app host (/.git/config, /.git/HEAD)
+1. **Generated Git metadata files** on app host (`/.git/config`, `/.git/HEAD`)
 2. **Exposed .env file** on app host with placeholder values
 3. **Publicly accessible /openapi.json** on app host
 4. **Dev subdomain discovery** (dev.paleon-lab-saas.dev)
